@@ -84,6 +84,16 @@ pnpm supabase test db supabase/tests/database/00010_profiles.test.sql
 - For photos on the emulator, use the fixtures in `supabase/functions/tests/fixtures/`, never photos with a real location.
 - The emulator doesn't replace the iPhone. When a change depends on iOS or on real hardware (the camera and photo library, VoiceOver, the keyboard, safe areas, how fast it feels), stop and ask Lisa to check it on the iPhone. Say exactly what to look for: which screen, what to tap, and what should happen. Put the same steps in the PR's "how to verify."
 
+## Deploying
+
+Nothing is deployed yet. The hosted Supabase project exists but is empty, and nobody outside development gets the app until sign-in is done (spec §17, item 11).
+
+- Never run commands against the hosted project: `supabase link`, `db push`, `functions deploy`, or anything with `--linked` or `--project-ref`. Lisa does those.
+- Never deploy the web version. Running it in a browser (#33) is for local testing only; the web app is Phase 2.
+- Don't run EAS builds, submits, or updates.
+
+When the friends beta ships, its ticket writes the real steps here.
+
 ## Architecture rules
 
 **Logic placement:** database (constraints, triggers, RLS) first, then Supabase Edge Functions, then a small Hono/Node service only if needed. See the table in spec §16.
