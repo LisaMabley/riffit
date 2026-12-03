@@ -80,6 +80,7 @@ pnpm supabase test db supabase/tests/database/00010_profiles.test.sql
 **Testing on devices.** Lisa has an iPhone and an Android emulator (Android Studio), both running the app in Expo Go. There's no Android phone, and iOS development builds wait on the Apple Developer membership.
 - Don't start the dev server. Lisa runs `pnpm --filter @riffit/mobile start` in a separate terminal to scan the QR code.
 - After a UI change, check it on the emulator yourself with `agent-device`, without asking. Check what the change promises, including its error and empty states, not just that the screen opens. If the emulator or Expo Go isn't running, ask Lisa instead of starting it.
+- Save screenshots of each visual change in `docs/evidence/<issue number>-<short title>/`, named for what they show (`01-post-button-disabled.png`), and list them in your summary. The folder is gitignored, and Lisa deletes the screenshots once the change is approved, so don't delete or overwrite earlier ones.
 - For photos on the emulator, use the fixtures in `supabase/functions/tests/fixtures/`, never photos with a real location.
 - The emulator doesn't replace the iPhone. When a change depends on iOS or on real hardware (the camera and photo library, VoiceOver, the keyboard, safe areas, how fast it feels), stop and ask Lisa to check it on the iPhone. Say exactly what to look for: which screen, what to tap, and what should happen. Put the same steps in the PR's "how to verify."
 

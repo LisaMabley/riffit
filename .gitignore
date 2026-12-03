@@ -9,3 +9,6 @@ coverage/
 
 # Claude Code: personal settings stay local; shared skills in .claude/skills are committed
 .claude/settings.local.json
+
+# Screenshots of visual changes, deleted after review (see CLAUDE.md)
+docs/evidence/
