@@ -55,10 +55,26 @@ pnpm supabase test db supabase/tests/database/00010_profiles.test.sql
 - `supabase/tests/database/`: pgTAP, one file per area. Helpers: `tests.create_user`, `tests.create_profile`, `tests.authenticate_as(identifier)`, `tests.authenticate_as_anon`, `tests.authenticate_without_user`, `tests.as_superuser`. Test usernames must satisfy the 3–30 character rule.
 - `supabase/seed.sql`: the local test users, the one place they're defined. Their emails must be `<username>@example.test`, and their password is public in this repo. **Never load it into a hosted project.** `supabase db push` skips it, but `supabase db reset --linked` runs it, so a guard at the top raises an exception unless the database has the local stack's development JWT secret. Keep the guard first in the file.
 - `supabase/functions/`: Edge Functions, on Deno. Dependencies and formatting live in `supabase/functions/deno.json`. Run Deno through the pnpm scripts, or pass `--config supabase/functions/deno.json`: without it, Deno treats the root `package.json` as its project and rewrites it. Tests live in `supabase/functions/tests/`, and their fixtures in `tests/fixtures/` (its README explains how they're made; never use photos with a real location).
-- `apps/mobile`: the Expo app (React Native, Expo Router). Routes live in `src/app/`. Get the signed-in user from `useCurrentUser` in `src/lib/session.ts`. Everything in `src/dev/` must stay out of release builds, so only import it through `src/dev/index.ts`; `pnpm --filter @riffit/mobile check:release` (run in CI) fails if it leaks. Add Expo and React Native libraries with `npx expo install` from this folder, not `pnpm add`, so versions match the SDK.
+- `apps/mobile`: the Expo app (React Native, Expo Router). Routes live in `src/app/`. Get the signed-in user from `useCurrentUser` in `src/lib/session.ts`. Everything in `src/dev/` must stay out of release builds, so only import it through `src/dev/index.ts`; `pnpm --filter @riffit/mobile check:release` (run in CI) fails if it leaks. See "Expo" below before adding libraries or touching Expo APIs.
 - `packages/core`: framework-free domain helpers and zod schemas (username, `isAdult`, limits) that mirror database rules for client-side feedback. **The database is the source of truth.** When a rule or limit changes, change the migration, `packages/core/src/limits.ts`, and both test suites together. `PHOTO_MAX_LONG_SIDE` is enforced by the `process-image` Edge Function, which imports `limits.ts` directly, so keep that file free of imports.
 - `packages/supabase`: generated `Database` types for the future app.
 - `packages/tsconfig`: shared strict tsconfig. TypeScript is pinned to 6.0 because typescript-eslint doesn't support 7 yet.
+
+## Expo
+
+**Check the docs, not memory.** Expo renames, moves, and removes APIs in every SDK release, so code written from memory is often for an older SDK. Before using an Expo, EAS, or React Native API, read the docs for the installed SDK: take the major version of `expo` in `apps/mobile/package.json` and open `https://docs.expo.dev/versions/v<major>.0.0/`. For anything else, start from https://docs.expo.dev/llms.txt, an index of the docs that also corrects common LLM mistakes. If the Expo skills are available, load `expo-overview` first; it points to the right skill for the task.
+
+**Libraries.**
+- Add them with `npx expo install <package>` from `apps/mobile`, not `pnpm add`, so versions match the SDK.
+- Prefer Expo's own modules over third-party libraries when one does the job.
+- Expo Go only includes its bundled native modules, and Expo Go is the only way to test right now (see below). Before adding a library with native code, check that Expo Go supports it. If it doesn't, stop and ask.
+- After installing or upgrading, run `npx expo-doctor` from `apps/mobile` to catch version mismatches and config problems. `npx expo install --fix` repairs mismatched versions.
+
+**Native config.** `ios/` and `android/` are generated from `app.json` (Continuous Native Generation). Never create or edit them by hand; configure native behavior in `app.json` and config plugins.
+
+**Testing on the phone.** Lisa tests on an iPhone in Expo Go. There's no Android phone, and iOS development builds wait on the Apple Developer membership.
+- Don't start the dev server. Lisa runs `pnpm --filter @riffit/mobile start` in a separate terminal to scan the QR code.
+- When a change needs checking on the phone, stop and ask Lisa to check it. Say exactly what to look for: which screen, what to tap, and what should happen. Put the same steps in the PR's "how to verify."
 
 ## Architecture rules
 
