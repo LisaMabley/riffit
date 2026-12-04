@@ -1,6 +1,6 @@
 # Riffit — Voice and Community
 
-_Updated 2026-11-17_
+_Updated 2026-12-04_
 
 How Riffit sounds, and how its interface cultivates a kind, supportive, inclusive, and creatively adventurous community. These values should show up throughout the experience, not just during onboarding.
 
@@ -186,6 +186,30 @@ Text is optional, and the photos can carry the whole post. Posting itself should
 | A photo is no longer available, for example cleaned up after sitting unposted for a day (plan §9) | "Some of these photos expired before posting. Remove them and add them again." |
 | The text is over the limit (the app should catch this first) | "That's a bit long. Trim it to 2,000 characters and try again." |
 | No connection, signed out, profile not finished, or anything else | The same copy as for photos, above |
+
+## Your posts
+
+Until the feed exists, your profile is where your posts show up after posting (#43). The grid and the post view should get out of the way and let the looks do the talking: no counts, no stats, just the photos.
+
+**Profile grid:**
+
+- Each post shows its cover photo. Screen readers hear the date, the number of photos, and the cover's description when it has one: "Post from December 3, 3 photos. Wide-leg denim with a cropped cardigan…" A post with one photo says "1 photo."
+- While loading, screen readers hear "Loading your posts."
+- No posts yet: "No looks yet. Post one and it'll land right here."
+- A photo that won't load shows a plain gray frame, with no message on it. Screen readers hear "Photo not available."
+
+**When the posts won't load:** one line, with a "Try again" button.
+
+| What went wrong | Copy |
+| --- | --- |
+| No connection, signed out, or profile not finished | The same copy as for photos, above |
+| Anything else | "Your posts are being shy. Try again in a bit." |
+
+**Post view:**
+
+- The text, then every photo in order, uncropped. Under the photos: "Posted December 3."
+- Screen readers hear each photo's place and its description: "Photo 2 of 3. Wide-leg denim with a cropped cardigan…" Without a description, they hear "Photo 2 of 3, no description."
+- A post that's gone, for example deleted, says "This post isn't available." Like "Original not available" (plan §3), it never says why.
 
 ## Product mechanics
 
